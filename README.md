@@ -38,6 +38,15 @@ Initialize an instance, cache an URL with `#cache!` and look if it's cached with
 => false
 ```
 
+Set a default TTL in seconds when creating the cache. Override it for an
+individual URL with `ttl:`. A TTL of zero disables expiration for that key.
+
+```ruby
+cache = Twingly::UrlCache.new(ttl: 3600)
+cache.cache!("https://example.org/news", ttl: 60)
+cache.cache!("https://example.org/about") # still uses 3600 seconds
+```
+
 Optional environment variables:
 
 ```Shell

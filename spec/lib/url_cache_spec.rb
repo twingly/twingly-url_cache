@@ -84,6 +84,18 @@ describe Twingly::UrlCache do
       it { is_expected.to all(be(true)) }
     end
 
+    it "overrides the TTL for one URL without changing the default" do
+      client = instance_double(Dalli::Client)
+      cache = described_class.new(ttl: 60, cache: client)
+      expect(client).to receive(:set).with(anything, "", 5, raw: true).ordered.and_return(true)
+      expect(client).to receive(:set).with(anything, "", 0, raw: true).ordered.and_return(true)
+      expect(client).to receive(:set).with(anything, "", 60, raw: true).ordered.and_return(true)
+
+      expect(cache.cache!(url, ttl: 5)).to be(true)
+      expect(cache.cache!("#{url}/permanent", ttl: 0)).to be(true)
+      expect(cache.cache!("#{url}/default")).to be(true)
+    end
+
     include_examples "memcached exceptions", :set
   end
 

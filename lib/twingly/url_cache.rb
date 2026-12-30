@@ -17,7 +17,7 @@ module Twingly
       @cache = cache
     end
 
-    def cache!(url)
+    def cache!(url, ttl: self.ttl)
       key = key_for(url)
 
       retry_transient_exceptions do
